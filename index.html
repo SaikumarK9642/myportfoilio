@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saikumar Kandimalla - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7964ff',       // Updated soft blueish purple
+            secondary: '#a1c4fd'      // Updated soft blue
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: #7964ff;
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      position: relative;
+      margin: 2rem 0;
+      width: 50%;
+    }
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      text-align: right;
+      padding-right: 2rem;
+    }
+    .timeline-item:nth-child(even) {
+      left: 50%;
+      padding-left: 2rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      top: 1rem;
+      width: 16px;
+      height: 16px;
+      background: #a1c4fd;
+      border-radius: 50%;
+    }
+    .timeline-item:nth-child(odd)::before { right: -8px; }
+    .timeline-item:nth-child(even)::before { left: -8px; }
+    @media (max-width:640px) {
+      .timeline::before { left: 2rem; }
+      .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        text-align: left !important;
+        padding-left: 3rem !important;
+        padding-right: 1rem !important;
+      }
+      .timeline-item::before { left: 1rem!important; right:auto!important; }
+    }
+    .pop-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pop-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<!-- Navbar -->
+<nav class="bg-primary text-white fixed w-full top-0 shadow-md z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+    <div class="text-2xl font-bold">Saikumar Kandimalla</div>
+    <div class="space-x-4">
+      <a href="#home" class="hover:text-secondary">Home</a>
+      <a href="#about" class="hover:text-secondary">About</a>
+      <a href="#experience" class="hover:text-secondary">Experience</a>
+      <a href="#projects" class="hover:text-secondary">Projects</a>
+      <a href="#skills" class="hover:text-secondary">Skills</a>
+      <a href="#contact" class="hover:text-secondary">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Home -->
+<section id="home" class="min-h-screen flex flex-col md:flex-row items-center justify-center px-4"
+  style="background: linear-gradient(135deg, #7964ff 0%, #a1c4fd 100%);">
+  <div class="flex-1 flex flex-col justify-center items-start max-w-xl">
+    <h1 class="text-5xl font-bold mb-2 text-white">Saikumar<br>Kandimalla</h1>
+    <h2 class="text-2xl mb-3 font-semibold text-white">Senior Data Engineer</h2>
+    <p class="mb-5 text-base sm:text-lg text-white/90">
+      Transforming complex data challenges into scalable Azure cloud solutions with 3.5+ years of hands–on experience in PySpark,<br>Azure Data Factory, and real-time analytics.
+    </p>
+    <div class="flex space-x-4 mb-4">
+      <a href="#contact" class="bg-white text-[#7964ff] px-6 py-2 rounded-md font-semibold hover:bg-[#a1c4fd] transition">Get In Touch</a>
+      <a href="#projects" class="border border-white px-6 py-2 rounded-md font-semibold text-white hover:bg-white hover:text-[#7964ff] transition">View Projects</a>
+    </div>
+  </div>
+  <div class="flex-1 flex flex-col space-y-6 items-center md:items-center mt-8 md:mt-0 min-w-[280px]">
+    <div class="flex flex-col gap-6 w-full">
+      <div class="pop-card bg-white/20 rounded-lg p-6 flex items-center justify-start w-[250px] mx-auto">
+        <div class="mr-4 text-white"><i class="fas fa-windows fa-2x"></i></div>
+        <span class="font-semibold text-white">Azure Cloud</span>
+      </div>
+      <div class="pop-card bg-white/20 rounded-lg p-6 flex items-center justify-start w-[250px] mx-auto">
+        <div class="mr-4 text-white"><i class="fas fa-database fa-2x"></i></div>
+        <span class="font-semibold text-white">Data Engineering</span>
+      </div>
+      <div class="pop-card bg-white/20 rounded-lg p-6 flex items-center justify-start w-[250px] mx-auto">
+        <div class="mr-4 text-white"><i class="fas fa-chart-line fa-2x"></i></div>
+        <span class="font-semibold text-white">Real-time Analytics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+    <div class="flex-1 md:pr-10 text-center md:text-left">
+      <h2 class="text-3xl font-bold mb-2">About Me</h2>
+      <div class="mb-3 text-secondary">Passionate about data-driven innovation</div>
+      <p class="mb-4 text-gray-700">
+        I'm a results-driven Data Engineer with 3.5+ years of experience specializing in Azure cloud technologies. My expertise lies in designing and implementing scalable data pipelines, real-time analytics solutions, and business intelligence dashboards.
+      </p>
+      <p class="mb-4 text-gray-700">
+        From reducing data refresh latency by 60% through optimization techniques to leading data security audits with Azure Key Vault implementation, I've consistently delivered impactful solutions that drive business value.
+      </p>
+      <div class="flex-1 flex justify-center mt-8 md:mt-0">
+      <div class="w-[220px] h-[220px] rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+        <i class="fas fa-user-tie fa-7x text-white"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-center mb-8">Professional Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="pop-card bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold">Associate Engineer - HTC Global Services</h3>
+          <p class="text-gray-600 mt-1">Azure Data Factory · Azure Databricks · Azure Synapse Analytics</p>
+          <ul class="list-disc list-inside text-gray-700 mt-2">
+            <li>Designed and optimized ETL pipelines for high-volume enterprise data.</li>
+            <li>Streamlined workflows for faster and more accurate analytics.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="pop-card bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold">Data Engineer - Programas Technologies</h3>
+          <p class="text-gray-600 mt-1">PySpark SQL · Azure Synapse · Data Lake</p>
+          <ul class="list-disc list-inside text-gray-700 mt-2">
+            <li>Developed transformation pipelines in Databricks and optimized performance.</li>
+            <li>Reduced data latency by 60% through caching and tuning techniques.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="py-16 bg-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-center mb-8">Featured Projects</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="pop-card bg-white rounded-lg shadow-md p-6">
+        <h3 class="text-xl font-semibold mb-2">Viatris Healthcare Analytics</h3>
+        <p class="text-gray-600 mb-2">Comprehensive pharmaceutical data pipeline for Mylan Pharmaceuticals, meeting compliance requirements.</p>
+        <ul class="list-disc list-inside text-gray-700">
+          <li>Azure Data Factory | Synapse Analytics | Azure Databricks | Azure Data Lake</li>
+          <li>99.9% uptime | Real-time processing</li>
+        </ul>
+      </div>
+      <div class="pop-card bg-white rounded-lg shadow-md p-6">
+        <h3 class="text-xl font-semibold mb-2">SmartComm Agribusiness Platform</h3>
+        <p class="text-gray-600 mb-2">ETL platform for agricultural insights with dynamic datasets and automated triggers.</p>
+        <ul class="list-disc list-inside text-gray-700">
+          <li>ADF | Synapse Analytics | Azure Data Lake | Blob Storage</li>
+          <li>Multi-source integration | Automated triggers</li>
+        </ul>
+      </div>
+      <div class="pop-card bg-white rounded-lg shadow-md p-6">
+        <h3 class="text-xl font-semibold mb-2">UAE Insurance Data Migration</h3>
+        <p class="text-gray-600 mb-2">Zero-data-loss migration for UAE Insurance sector with enhanced security protocols.</p>
+        <ul class="list-disc list-inside text-gray-700">
+          <li>SQL DW | Power BI | Azure DevOps | GitHub</li>
+          <li>Zero data loss | Client recognition</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-center mb-8">Technical Expertise</h2>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div class="pop-card bg-gray-50 p-6 rounded-lg shadow-md">
+        <h3 class="text-xl font-semibold mb-4">Cloud Platforms</h3>
+        <ul class="list-disc list-inside text-gray-700">
+          <li>Azure Data Factory</li>
+          <li>Azure Databricks</li>
+          <li>Azure Synapse Analytics</li>
+          <li>Azure Data Lake</li>
+        </ul>
+      </div>
+      <div class="pop-card bg-gray-50 p-6 rounded-lg shadow-md">
+        <h3 class="text-xl font-semibold mb-4">Programming & Data Tools</h3>
+        <ul class="list-disc list-inside text-gray-700">
+          <li>Python | PySpark SQL</li>
+          <li>Power BI | DAX</li>
+          <li>Kafka</li>
+        </ul>
+      </div>
+      <div class="pop-card bg-gray-50 p-6 rounded-lg shadow-md">
+        <h3 class="text-xl font-semibold mb-4">DevOps & Versioning</h3>
+        <ul class="list-disc list-inside text-gray-700">
+          <li>Azure DevOps | GitHub</li>
+          <li>CI/CD Pipelines | Automated Testing</li>
+          <li>Azure Active Directory</li>
+          <li>Azure SQL DB | Blob Storage | Logic Apps</li>
+        </ul>
+      </div>
+      <div class="pop-card bg-gray-50 p-6 rounded-lg shadow-md">
+        <h3 class="text-xl font-semibold mb-4">Security & Governance</h3>
+        <ul class="list-disc list-inside text-gray-700">
+          <li>Azure Key Vault</li>
+          <li>RBAC Policies</li>
+          <li>Data Security Audits</li>
+          <li>Compliance Frameworks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-16 bg-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-center mb-8">Let's Connect</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div>
+        <p class="mb-2"><i class="fas fa-envelope mr-2"></i><strong>Email:</strong> saikumar.kandimalla22@gmail.com</p>
+        <p class="mb-2"><i class="fas fa-phone mr-2"></i><strong>Phone:</strong> +91 6300516611</p>
+        <p class="mb-2"><i class="fab fa-linkedin mr-2"></i>
+          <a href="https://linkedin.com/in/saikumar-kandimalla" class="text-secondary hover:underline" target="_blank">LinkedIn Profile</a>
+        </p>
+      </div>
+      <div>
+        <form id="contact-form" class="space-y-4">
+          <input type="text" id="name" placeholder="Your Name" class="w-full p-2 border rounded" required>
+          <input type="email" id="email" placeholder="Your Email" class="w-full p-2 border rounded" required>
+          <input type="text" id="subject" placeholder="Subject" class="w-full p-2 border rounded" required>
+          <textarea id="message" placeholder="Your Message" class="w-full p-2 border rounded" rows="4" required></textarea>
+          <button type="submit" class="bg-primary text-white px-6 py-2 rounded-full hover:bg-secondary transition">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const subject = document.getElementById('subject').value;
+  const msg = document.getElementById('message').value;
+  window.location.href = `mailto:saikumar.kandimalla22@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}%0D%0AFrom: ${encodeURIComponent(name)} (${encodeURIComponent(email)})`;
+});
+</script>
+
+</body>
+</html>
